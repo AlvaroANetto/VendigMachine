@@ -56,7 +56,7 @@ class EpiRetirado(Base):
     quantidade = Column(Integer)
     dia_hora = Column(DateTime, default=datetime.utcnow)
 
-Base.metadata.create_all(bind=engine)
+#Base.metadata.create_all(bind=engine)
 
 # ==========================================
 # 2. INICIALIZAÇÃO DA API
@@ -122,6 +122,11 @@ def listar_pessoas(db: Session = Depends(get_db)):
 def listar_epi(db: Session = Depends(get_db)):
     epis = db.query(EPI).all()
     return epis
+
+@app.get("/epi_retirado")
+def listar_epiRetirado(db: Session = Depends(get_db)):
+    epiRetirado = db.query(EpiRetirado).all()
+    return epiRetirado
 # ---------------------------------------------------------
 # Rota DELETE - Deletar uma pessoa pelo qrCode
 # ---------------------------------------------------------
